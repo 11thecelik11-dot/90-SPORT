@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>90+SPORT | Transfer ve Süper Lig Merkezi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>90+</span>SPORT</a>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Tema değiştir">☾</button>
+      <button id="favoritesNav" class="icon-btn" aria-label="Favoriler">♡ <span id="favCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TRANSFERİN NABZI</p>
+        <h1>Futbolun gündemi<br><span>burada.</span></h1>
+        <p class="hero-copy">Transfer dosyaları, Süper Lig takımları ve futbolcu kadroları tek merkezde.</p>
+      </div>
+      <div class="hero-ball" aria-hidden="true">⚽</div>
+    </section>
+
+    <section class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Oyuncu, takım veya kulüp ara..."></label>
+      <button id="transfersTab" class="filter-chip active">Transferler</button>
+      <button id="teamsTab" class="filter-chip">🇹🇷 Süper Lig Takımları</button>
+      <button id="allBtn" class="filter-chip active">Tüm transferler</button>
+      <button id="favBtn" class="filter-chip">♡ Favorilerim</button>
+    </section>
+
+    <section id="transfersSection">
+      <section class="section-head">
+        <div><p class="eyebrow">TRANSFER RADARI</p><h2>Öne çıkan dosyalar</h2></div>
+        <span class="demo-tag">DEMO VERİLER</span>
+      </section>
+      <nav id="leagueFilters" class="league-filters" aria-label="Lig filtreleri">
+        <button class="league-chip active" data-league="Tümü">Tümü</button>
+        <button class="league-chip" data-league="Süper Lig">Süper Lig</button>
+        <button class="league-chip" data-league="Premier League">Premier League</button>
+        <button class="league-chip" data-league="La Liga">La Liga</button>
+        <button class="league-chip" data-league="Serie A">Serie A</button>
+        <button class="league-chip" data-league="Bundesliga">Bundesliga</button>
+        <button class="league-chip" data-league="Ligue 1">Ligue 1</button>
+        <button class="league-chip" data-league="Şampiyonlar Ligi">Şampiyonlar Ligi</button>
+      </nav>
+      <section id="transferGrid" class="transfer-grid"></section>
+    </section>
+
+    <section id="teamsSection" class="hidden-section">
+      <div class="section-head">
+        <div><p class="eyebrow">GERÇEK TAKIM VERİLERİ</p><h2>Süper Lig takımları</h2></div>
+        <span class="live-tag">API VERİSİ</span>
+      </div>
+      <p class="section-hint">Takım listesi ve kadro bilgileri TheSportsDB ücretsiz V1 API kaynağından alınır. Kaynakta eksik kayıt bulunabilir.</p>
+      <div id="teamStatus" class="api-status">Takımlar yüklenmeye hazırlanıyor…</div>
+      <section id="teamGrid" class="transfer-grid"></section>
+      <section id="squadPanel" class="squad-panel hidden-section">
+        <div class="section-head"><div><p class="eyebrow">TAKIM KADROSU</p><h2 id="squadTitle">Futbolcular</h2></div><button id="backTeams" class="filter-chip">← Takımlara dön</button></div>
+        <div id="playerGrid" class="transfer-grid"></div>
+      </section>
+    </section>
+
+    <section class="news-section">
+      <div class="section-head"><div><p class="eyebrow">GÜNDEM</p><h2>Son gelişmeler</h2></div></div>
+      <div class="news-list">
+        <article class="news-item"><span class="news-mark">01</span><div><b>Gerçek takım ve kadro bilgileri</b><p>Takımlar sekmesindeki bilgiler harici spor veri kaynağından alınır; güncellik ve kapsam kaynağa bağlıdır.</p></div></article>
+        <article class="news-item"><span class="news-mark">02</span><div><b>Transfer dosyaları demo olarak işaretli</b><p>Doğrulanmış haber kaynağı eklenene kadar transfer kartlarındaki örnek veriler gerçek haber değildir.</p></div></article>
+      </div>
+    </section>
+    <p class="disclaimer">Bilgi: Transfer kartları örnek DEMO verileridir. Takım ve kadro verileri TheSportsDB ücretsiz V1 API üzerinden gelir; eksik veya güncel olmayan kayıtlar olabilir. Bu uygulama TFF'nin resmî uygulaması değildir.</p>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="homeNav" class="bottom-item active">⌂<small>Ana Sayfa</small></button>
+    <button id="bottomFavNav" class="bottom-item">♡<small>Favoriler</small></button>
+    <button id="topNav" class="bottom-item">↑<small>Yukarı</small></button>
+  </nav>
+
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="modal-card">
+      <button id="closeModal" class="close-btn" aria-label="Kapat">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
